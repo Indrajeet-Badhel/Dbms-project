@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Bank Management</title>
+    <link rel="stylesheet" href="farmer.css">
+</head>
+<body>
+    <h1>Farmer Bank Management</h1>
+
+    <section id="add-farmer">
+        <h2>Add Farmer</h2>
+        <form id="farmer-form">
+            <input type="text" id="First_Name" placeholder="First Name" required>
+            <input type="text" id="Last_Name" placeholder="Last Name" required>
+            <input type="email" id="Email_ID" placeholder="Email" required>
+            <input type="date" id="Date_of_Birth" required>
+            <select id="Gender" required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+            <input type="text" id="Street" placeholder="Street" required>
+            <input type="text" id="City" placeholder="City" required>
+            <input type="text" id="State" placeholder="State" required>
+            <input type="text" id="PinCode" placeholder="PinCode" required>
+            <input type="number" step="0.01" id="Land_Size" placeholder="Land Size" required>
+            <button type="submit">Add Farmer</button>
+        </form>
+    </section>
+
+    <section id="farmers-list">
+        <h2>All Farmers</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>City</th>
+                    <th>State</th>
+                    <th>Land Size</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="farmers-table-body">
+                <!-- Farmers will be populated here -->
+            </tbody>
+        </table>
+    </section>
+
+    <section id="farmer-actions" style="text-align:center; margin-top:30px;">
+        <h2>Manage Farmer Details</h2>
+        <button onclick="viewBank()">Bank Details</button>
+        <button onclick="viewCrops()">Crops</button>
+        <button onclick="viewPolicies()">Policies</button>
+        <button onclick="viewTax()">Tax</button>
+    </section>
+
+    <!-- Container for dynamic content -->
+    <div id="details-container"></div>
+
+    <!-- Modal for phone numbers -->
+    <div id="phone-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Phone Numbers for <span id="farmer-name"></span></h3>
+            <ul id="phone-list"></ul>
+            <input type="text" id="new-phone" placeholder="Add Phone Number">
+            <button id="add-phone-btn">Add Phone</button>
+        </div>
+    </div>
+    <script src="farmer.js"></script>
+</body>
+</html>
